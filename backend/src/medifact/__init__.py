@@ -1,0 +1,1 @@
+"""MediFact backend."""

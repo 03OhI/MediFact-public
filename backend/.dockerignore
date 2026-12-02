@@ -1,0 +1,9 @@
+# The build context is backend/. Send only runtime files to the builder.
+**
+!Dockerfile
+!requirements.lock
+!src/
+!src/**
+**/__pycache__/
+**/*.py[cod]
+**/*.egg-info/

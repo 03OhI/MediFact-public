@@ -1,0 +1,34 @@
+name: medifact
+
+services:
+  backend:
+    build:
+      context: ./backend
+    init: true
+    ports:
+      - "127.0.0.1:${MEDIFACT_PORT:-8000}:8000"
+    environment:
+      MEDIFACT_DATABASE_PATH: /data/medifact.sqlite3
+      MEDIFACT_SECURE_COOKIE: "${MEDIFACT_SECURE_COOKIE:-false}"
+      MEDIFACT_CLAIM_EXTRACTOR: "${MEDIFACT_CLAIM_EXTRACTOR:-rules}"
+      MEDIFACT_MAX_PENDING_JOBS: "${MEDIFACT_MAX_PENDING_JOBS:-100}"
+      MEDIFACT_CLAIM_TIMEOUT_SECONDS: "${MEDIFACT_CLAIM_TIMEOUT_SECONDS:-10}"
+      MEDIFACT_MAX_CLAIM_ATTEMPTS: "${MEDIFACT_MAX_CLAIM_ATTEMPTS:-3}"
+    volumes:
+      - backend-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  backend-data:
